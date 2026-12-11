@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#163e36"><title>Levelpath · Event access map</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header><a class="wordmark" href="./"><span class="brand" aria-hidden="true">↗</span>Levelpath</a><span>Event access map</span></header>
+<main><section class="intro"><div><p class="eyebrow">Assembly Hall / Demonstration venue</p><h1>A way through<span>.</span></h1><p>Plan a step-free route. When the venue changes, see the detour, then share it with the next person.</p></div></section>
+<div class="layout">
+<section class="plan" aria-labelledby="planTitle"><p class="eyebrow">Route planner</p><h2 id="planTitle">Your journey</h2>
+<div class="endpoints"><label>From<select id="from"></select></label><label>To<select id="to"></select></label></div>
+<label class="access"><input id="stepFree" type="checkbox" checked>Use step-free paths only</label>
+<fieldset class="outages"><legend>Simulate a closure</legend><div class="controls"><label><input type="checkbox" id="lift">East lift closed</label><label><input type="checkbox" id="ramp">Garden ramp closed</label></div></fieldset>
+<div class="outcome" aria-live="polite" aria-atomic="true"><h3 id="distance"></h3><p id="status"></p><p id="detour"></p></div>
+<ol id="directions"></ol><div class="actions"><button id="share">Copy route link</button><button id="print">Print route</button></div><p id="feedback" role="status"></p></section>
+<section class="mapcard" aria-labelledby="maptitle"><div class="caption"><div><p class="eyebrow">Venue plan</p><h2 id="maptitle">Assembly Hall</h2></div><span>Not to scale</span></div>
+<svg id="map" viewBox="0 0 650 390" role="img" aria-label="Schematic of the demonstration venue. The current route is also available in the numbered directions."></svg>
+<div class="legend"><span><i></i>Current route</span><span><i></i>Other path</span><span><b>×</b>Closed</span></div>
+<p class="venue-note">This sample venue uses illustrative distances and simulated closures. For an actual visit, confirm conditions with venue staff.</p></section>
+</div><footer>Levelpath · A wayfinding prototype for BUILD 4 ALL</footer></main><script type="module" src="./app.mjs"></script></body></html>
