@@ -2,7 +2,7 @@
 export const stops = {
   entry: ['Welcome desk', 82, 202], court: ['Courtyard', 225, 202],
   garden: ['North garden', 225, 89], ramp: ['Ramp landing', 445, 89],
-  lift: ['East lift', 415, 202], stage: ['Workshop', 570, 202],
+  lift: ['Lift lobby', 415, 202], stage: ['Workshop', 570, 202],
   hall: ['South hall', 225, 314], landing: ['Stair landing', 445, 314],
 };
 export const links = [

@@ -54,13 +54,20 @@ function read(){
   const closed=new Set();
   if(el('lift').checked)closed.add('East lift');
   if(el('ramp').checked)closed.add('Garden ramp');
-  const result=route(el('from').value,el('to').value,el('stepFree').checked,closed);
+  const from=el('from').value,to=el('to').value,stepFree=el('stepFree').checked;
+  const result=route(from,to,stepFree,closed);
+  const journey=stops[from][0]+' to '+stops[to][0];
+  el('printRoute').textContent=journey+' · '+(stepFree?'Step-free paths only':'Stairs permitted')+
+    (closed.size?'':' · All paths open');
   currentRoute=result;currentClosures=closed;
   el('distance').parentElement.classList.toggle('blocked',!result);
   el('distance').textContent=result?(result.steps.length?result.distance+' m route':'Already at destination'):'No matching route';
   const usesStairs=result?.steps.some(s=>s.edge[3]==='stairs');
-  el('status').textContent=result?(result.steps.length?(usesStairs?'Includes stairs':'Step-free')+' · '+result.steps.length+' route segments.':'Choose another destination to plan a journey.'):'No path meets these settings. Contact venue staff for an accessible alternative.';
-  const baseline=result&&closed.size?route(el('from').value,el('to').value,el('stepFree').checked,new Set()):null;
+  const count=result?.steps.length;
+  el('status').textContent=!result?'No path meets these settings. Contact venue staff for an accessible alternative.':
+    !count?'Choose another destination to plan a journey.':
+    (usesStairs?'Includes stairs':'Step-free')+' · '+count+(count===1?' route segment.':' route segments.');
+  const baseline=result&&closed.size?route(from,to,stepFree,new Set()):null;
   const extra=baseline?result.distance-baseline.distance:0;
   el('detour').textContent=closed.size?[...closed].join(' + ')+' closed.'+(extra?' Detour adds '+extra+' m.':''):'';
   el('directions').replaceChildren();

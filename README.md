@@ -17,7 +17,7 @@ When a lift closes, can someone who needs a step-free route still reach the work
 
 Double-click `START.cmd` in Windows and open the address printed there, or serve this directory with `python -m http.server 8080 --bind 127.0.0.1`. All planner data and calculations stay in the browser. The local copy runs without internet access or third-party dependencies.
 
-- Run `node --test route.test.mjs` for the route engine. The suite checks representative journeys and exhaustively tests all 512 combinations of endpoints, preference and closure states. An independent Floyd–Warshall implementation checks minimal distances.
+- Run `node --test route.test.mjs ui.test.mjs` for the route engine, text directions and print summary. The suite checks representative journeys and exhaustively tests all 512 combinations of endpoints, preference and closure states. An independent Floyd–Warshall implementation checks minimal distances.
 - `python tools/verify.py` uses Python Playwright and an installed Edge browser to check actual controls, shared-link restoration, mobile layout and print behavior. Add `--record` with Playwright's FFmpeg recorder and the `imageio-ffmpeg` package to produce the captioned HD demo.
 
 ## What the model covers
